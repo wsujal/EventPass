@@ -52,7 +52,7 @@ export interface TicketItem {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   // .NET API base URL — matches Properties/launchSettings.json on the backend.
-  private readonly baseUrl = 'http://localhost:5080/api';
+  private readonly baseUrl = 'https://eventpass-sqy2.onrender.com/api';
 
   constructor(private http: HttpClient) {}
 
