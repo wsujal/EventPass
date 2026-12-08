@@ -7,7 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-const string frontendBaseUrl = "http://localhost:4200";
+var frontendBaseUrl = builder.Configuration["FrontendBaseUrl"]
+    ?? "http://localhost:4200";
 
 builder.Services.AddCors(options =>
 {
